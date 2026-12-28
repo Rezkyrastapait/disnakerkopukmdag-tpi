@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disnakerkopukmdag Kota Tanjungpinang</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#162c4e',
+                            900: '#0f203c',
+                            950: '#091529',
+                        },
+                        gold: {
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        },
+                        tealgov: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi halus untuk scrollbar dan animasi */
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .org-line-vertical {
+            width: 2px;
+            background-color: #cbd5e1;
+        }
+        .org-line-horizontal {
+            height: 2px;
+            background-color: #cbd5e1;
+        }
+        .modal-backdrop {
+            background-color: rgba(9, 21, 41, 0.65);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <!-- Navbar / Header Navigasi -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo & Nama Instansi -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-navy-900 flex items-center justify-center text-gold-400 shadow-md group-hover:bg-navy-800 transition-colors">
+                        <!-- Inline SVG Lambang / Ikon Instansi -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-navy-900 text-sm sm:text-base leading-tight tracking-tight">Disnakerkopukmdag</span>
+                        <span class="text-xs text-slate-500 font-medium">Kota Tanjungpinang</span>
+                    </div>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#beranda" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-navy-900 hover:bg-slate-100 transition-colors">Beranda</a>
+                    <a href="#tugas-pokok" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-navy-900 hover:bg-slate-100 transition-colors">Tugas Pokok</a>
+                    <a href="#fungsi-utama" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-navy-900 hover:bg-slate-100 transition-colors">7 Fungsi Utama</a>
+                    <a href="#struktur" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-navy-900 hover:bg-slate-100 transition-colors">Struktur Subbagian</a>
+                    <a href="#lowongan-kerja" class="px-3 py-2 rounded-lg text-sm font-semibold text-tealgov-700 bg-tealgov-50 hover:bg-tealgov-100 transition-colors flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-tealgov-600 animate-pulse"></span>
+                        Lowongan Kerja
+                    </a>
+                    <a href="#regulasi" class="ml-2 px-4 py-2 rounded-lg text-sm font-semibold bg-navy-900 text-white hover:bg-navy-800 shadow-sm transition-all">Dokumen Regulasi</a>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Buka menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-navy-900 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 shadow-lg">
+            <a href="#beranda" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Beranda</a>
+            <a href="#tugas-pokok" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Tugas Pokok</a>
+            <a href="#fungsi-utama" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">7 Fungsi Utama</a>
+            <a href="#struktur" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100">Struktur Subbagian</a>
+            <a href="#lowongan-kerja" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-tealgov-700 bg-tealgov-50 hover:bg-tealgov-100">Lowongan Kerja (Dibuka)</a>
+            <a href="#regulasi" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold bg-navy-900 text-white text-center mt-2">Dokumen Regulasi</a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- 1. Hero Section -->
+        <section id="beranda" class="relative overflow-hidden bg-navy-900 text-white py-16 sm:py-24 lg:py-28">
+            <!-- Latar belakang pola geometris halus -->
+            <div class="absolute inset-0 opacity-10">
+                <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                    <defs>
+                        <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.7" />
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+                </svg>
+            </div>
+            <!-- Aksen cahaya lembut -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-tealgov-600/20 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-gold-500/15 rounded-full blur-3xl"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-gold-400 text-xs sm:text-sm font-medium mb-6 backdrop-blur-sm">
+                    <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                    Peraturan Wali Kota Tanjungpinang No. 32 Tahun 2026
+                </div>
+
+                <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto">
+                    <span class="text-gold-400">—</span> Disnakerkopukmdag<br class="hidden sm:inline" /> Kota Tanjungpinang
+                </h1>
+
+                <p class="mt-6 text-base sm:text-lg lg:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed font-normal">
+                    Kedudukan, Susunan Organisasi, Tugas Pokok, dan Fungsi berdasarkan <strong class="text-white font-semibold">Perwali Kota Tanjungpinang Nomor 32 Tahun 2026</strong> (Bagian Ketiga, Pasal 7).
+                </p>
+
+                <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#fungsi-utama" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gold-500 text-navy-950 font-bold text-sm sm:text-base hover:bg-gold-400 transition-all shadow-lg shadow-gold-500/20">
+                        Jelajahi 7 Fungsi Utama
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </a>
+                    <a href="#regulasi" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 text-white border border-white/25 font-semibold text-sm sm:text-base hover:bg-white/20 transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        Akses Dokumen PDF
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Bagian Tugas Pokok (Pasal 7) -->
+        <section id="tugas-pokok" class="py-16 sm:py-20 bg-white border-b border-slate-200/70">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-tealgov-600 font-semibold text-xs sm:text-sm uppercase tracking-wider">Bagian Ketiga • Pasal 7</span>
+                    <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900 mt-2">Tugas Pokok Sekretariat</h2>
+                </div>
+
+                <!-- Callout Card Elegan -->
+                <div class="relative rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100/80 border border-slate-200 shadow-sm p-6 sm:p-10 lg:p-12 overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-gold-500"></div>
+                    <div class="flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-center">
+                        <div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center shadow-md">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="inline-block px-3 py-1 rounded-md bg-navy-900/5 text-navy-900 text-xs font-semibold mb-3">
+                                Dipimpin oleh seorang Sekretaris (Pejabat Administrator)
+                            </div>
+                            <blockquote class="font-display text-lg sm:text-xl lg:text-2xl font-semibold text-navy-900 leading-relaxed">
+                                “Menyiapkan bahan koordinasi, pengawasan, serta memberikan pelayanan administratif dan fungsional kepada seluruh unsur di lingkungan Dinas Tenaga Kerja, Koperasi, Usaha Kecil Menengah, dan Perdagangan.”
+                            </blockquote>
+                            <p class="mt-4 text-sm text-slate-600 flex items-center gap-2">
+                                <svg class="w-4 h-4 text-tealgov-600 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                Bertanggung jawab langsung kepada Kepala Dinas dalam kelancaran administrasi dan tata kelola organisasi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Bagian 7 Fungsi Sekretariat (Interactive Grid + Search + Modal) -->
+        <section id="fungsi-utama" class="py-16 sm:py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-tealgov-600 font-semibold text-xs sm:text-sm uppercase tracking-wider">Rincian Penyelenggaraan</span>
+                        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900 mt-2">7 Fungsi Utama Sekretariat</h2>
+                        <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+                            Klik pada setiap kartu fungsi untuk melihat uraian detail pelaksanaan tugas. Anda juga dapat mencari kata kunci tertentu di bawah ini.
+                        </p>
+                    </div>
+
+                    <!-- Fitur Pencarian / Filter -->
+                    <div class="w-full md:w-80 relative">
+                        <input
+                            type="text"
+                            id="search-fungsi"
+                            placeholder="Cari fungsi (misal: aset, keuangan, SOP)..."
+                            class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-navy-900/20 focus:border-navy-900 shadow-sm transition-all"
+                        />
+                        <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Grid Kartu 7 Fungsi (Dirender secara dinamis dengan JS) -->
+                <div id="fungsi-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Konten diisi oleh JavaScript -->
+                </div>
+
+                <!-- Pesan jika pencarian kosong -->
+                <div id="empty-state" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300">
+                    <svg class="w-12 h-12 text-slate-400 mx-auto mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                    </svg>
+                    <p class="text-slate-700 font-medium">Tidak ada fungsi yang sesuai dengan kata kunci Anda.</p>
+                    <button id="reset-search" class="mt-3 text-sm text-tealgov-600 font-semibold hover:underline">Tampilkan semua 7 fungsi</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Bagian Struktur Pendukung / Subbagian (Diagram Hierarki) -->
+        <section id="struktur" class="py-16 sm:py-24 bg-white border-t border-slate-200/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <span class="text-tealgov-600 font-semibold text-xs sm:text-sm uppercase tracking-wider">Garis Komando & Koordinasi</span>
+                    <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900 mt-2">Struktur Pendukung Sekretariat</h2>
+                    <p class="text-slate-600 mt-2 max-w-2xl mx-auto text-sm sm:text-base">
+                        Gambaran umum hierarki dan unit pelaksana yang mendukung operasional Sekretariat Disnakerkopukmdag Kota Tanjungpinang.
+                    </p>
+                </div>
+
+                <!-- Bagan Organisasi Responsif -->
+                <div class="flex flex-col items-center">
+                    <!-- Level 1: Kepala Dinas -->
+                    <div class="w-full max-w-sm rounded-2xl bg-navy-900 text-white p-5 text-center shadow-lg border-2 border-navy-800 relative">
+                        <span class="text-[11px] uppercase tracking-widest text-gold-400 font-semibold">Pimpinan Tertinggi</span>
+                        <h3 class="font-display font-bold text-lg mt-1">Kepala Dinas</h3>
+                        <p class="text-xs text-slate-300 mt-1">Disnakerkopukmdag Kota Tanjungpinang</p>
+                    </div>
+
+                    <!-- Garis Penghubung -->
+                    <div class="org-line-vertical h-8 sm:h-10"></div>
+
+                    <!-- Level 2: Sekretaris -->
+                    <div class="w-full max-w-md rounded-2xl bg-white text-navy-900 p-5 text-center shadow-md border-2 border-navy-900 relative">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-600 text-[11px] font-bold uppercase tracking-wider mb-1">Pejabat Administrator</span>
+                        <h3 class="font-display font-bold text-lg sm:text-xl">Sekretaris Dinas</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">Memimpin Sekretariat & mengoordinasikan pelayanan administratif</p>
+                    </div>
+
+                    <!-- Garis Penghubung Cabang (Desktop) -->
+                    <div class="org-line-vertical h-8 sm:h-10"></div>
+                    <div class="hidden md:block w-3/4 org-line-horizontal"></div>
+
+                    <!-- Level 3: Subbagian & Unit Pelaksana -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-10 w-full max-w-4xl mt-0 md:mt-0">
+                        <!-- Cabang Kiri: Subbagian Program dan Aset -->
+                        <div class="flex flex-col items-center">
+                            <div class="hidden md:block org-line-vertical h-8"></div>
+                            <div class="w-full h-full rounded-2xl bg-tealgov-50 border border-tealgov-600/30 p-6 shadow-sm hover:shadow-md transition-shadow">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-xl bg-tealgov-600 text-white flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-tealgov-700">Subbagian</span>
+                                        <h4 class="font-display font-bold text-navy-900 text-base sm:text-lg leading-tight">Subbagian Program & Aset</h4>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Menangani sebagian tugas Sekretariat dalam lingkup penyusunan program dan anggaran, monitoring & evaluasi, pelaporan kinerja, serta inventarisasi dan pengelolaan barang milik daerah / aset dinas.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Cabang Kanan: Unit Pelaksana Umum, Kepegawaian, Keuangan -->
+                        <div class="flex flex-col items-center">
+                            <div class="hidden md:block org-line-vertical h-8"></div>
+                            <div class="w-full h-full rounded-2xl bg-slate-50 border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-xl bg-navy-800 text-gold-400 flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Unit Pelaksana</span>
+                                        <h4 class="font-display font-bold text-navy-900 text-base sm:text-lg leading-tight">Urusan Umum, Kepegawaian & Keuangan</h4>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Menjalankan dukungan administratif harian yang meliputi ketatausahaan, kerumahtanggaan, kehumasan, analisis jabatan & kepegawaian, serta penatausahaan keuangan dinas.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Bagian Lowongan Pekerjaan: Cleaning Service -->
+        <section id="lowongan-kerja" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tealgov-100 text-tealgov-700 text-xs font-bold uppercase tracking-wider mb-3">
+                        <span class="w-2 h-2 rounded-full bg-tealgov-600 animate-pulse"></span>
+                        Pengumuman Karir
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900">Lowongan Pekerjaan Kantor</h2>
+                    <p class="text-slate-600 mt-2 max-w-2xl mx-auto text-sm sm:text-base">
+                        Kesempatan bergabung bersama Sekretariat Dinas Tenaga Kerja, Koperasi, UMKM, dan Perdagangan Kota Tanjungpinang.
+                    </p>
+                </div>
+
+                <!-- Kartu Iklan Lowongan Kerja Resmi -->
+                <div class="rounded-3xl bg-white border border-slate-200 shadow-lg overflow-hidden">
+                    <!-- Header Kartu -->
+                    <div class="bg-navy-900 text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-4 border-gold-500">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold uppercase tracking-wider">
+                                    ● Dibuka
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 border border-gold-400/30 text-xs font-semibold">
+                                    Rekrutmen Internal & Umum
+                                </span>
+                            </div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
+                                Cleaning Service <span class="text-gold-400 font-semibold text-lg sm:text-2xl">(Petugas Kebersihan Kantor)</span>
+                            </h3>
+                            <p class="mt-2 text-slate-300 text-sm flex items-center gap-2">
+                                <svg class="w-4 h-4 text-gold-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                Penempatan: Kantor Disnakerkopukmdag Kota Tanjungpinang
+                            </p>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <button
+                                type="button"
+                                id="open-loker-modal-btn"
+                                class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gold-500 text-navy-950 font-bold text-sm hover:bg-gold-400 transition-all shadow-md"
+                            >
+                                Cara Melamar / Detail Lengkap
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Isi Detail Kartu (3 Kolom Responsif) -->
+                    <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Ringkasan Tugas -->
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                            <div class="flex items-center gap-2.5 mb-3">
+                                <div class="w-9 h-9 rounded-lg bg-navy-900/10 text-navy-900 flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <h4 class="font-display font-bold text-navy-900 text-base">Ringkasan Tugas</h4>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Menjaga kebersihan, kerapian, dan kenyamanan ruang kerja, ruang rapat, lobi, koridor, toilet, serta halaman kantor sesuai jadwal rutin.
+                            </p>
+                        </div>
+
+                        <!-- Kualifikasi / Persyaratan -->
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                            <div class="flex items-center gap-2.5 mb-3">
+                                <div class="w-9 h-9 rounded-lg bg-tealgov-600/15 text-tealgov-700 flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                    </svg>
+                                </div>
+                                <h4 class="font-display font-bold text-navy-900 text-base">Kualifikasi</h4>
+                            </div>
+                            <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside leading-relaxed">
+                                <li>Pria / Wanita, sehat jasmani dan rohani</li>
+                                <li>Jujur, disiplin, bertanggung jawab & mampu bekerja dalam tim</li>
+                                <li>Berdomisili di Kota Tanjungpinang</li>
+                                <li>Pendidikan minimal SMA/SMK sederajat (diutamakan berpengalaman di kebersihan gedung/perkantoran)</li>
+                            </ul>
+                        </div>
+
+                        <!-- Berkas Lamaran -->
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                            <div class="flex items-center gap-2.5 mb-3">
+                                <div class="w-9 h-9 rounded-lg bg-gold-500/20 text-gold-600 flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                    </svg>
+                                </div>
+                                <h4 class="font-display font-bold text-navy-900 text-base">Berkas Lamaran</h4>
+                            </div>
+                            <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside leading-relaxed">
+                                <li>Surat lamaran kerja</li>
+                                <li>CV / Daftar Riwayat Hidup</li>
+                                <li>Fotokopi KTP Tanjungpinang</li>
+                                <li>Fotokopi Ijazah terakhir</li>
+                                <li>Pas foto terbaru</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Footer Kartu dengan Aksi Cepat -->
+                    <div class="bg-slate-100/70 px-6 sm:px-8 py-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <p class="text-xs sm:text-sm text-slate-600">
+                            Pengantaran berkas langsung ke <strong class="text-navy-900">Sekretariat (Bagian Umum & Kepegawaian)</strong> pada jam kerja.
+                        </p>
+                        <button
+                            type="button"
+                            id="copy-loker-inline-btn"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-white border border-slate-300 text-navy-900 text-xs sm:text-sm font-semibold hover:bg-slate-50 transition-colors shadow-sm"
+                        >
+                            <svg class="w-4 h-4 text-tealgov-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                            Salin Info untuk WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Bagian Referensi Regulasi -->
+        <section id="regulasi" class="py-16 sm:py-20 bg-slate-100/80 border-t border-slate-200">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-3xl bg-navy-900 text-white p-8 sm:p-12 shadow-xl relative overflow-hidden">
+                    <!-- Aksen Visual -->
+                    <div class="absolute right-0 bottom-0 opacity-10 translate-x-10 translate-y-10 pointer-events-none">
+                        <svg class="w-64 h-64" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm4 18H6V4h7v5h5v11z"/>
+                        </svg>
+                    </div>
+
+                    <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                        <div class="max-w-2xl">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tealgov-600/30 border border-tealgov-400/30 text-tealgov-100 text-xs font-semibold mb-4">
+                                Dasar Hukum Resmi
+                            </div>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold leading-snug">
+                                Peraturan Wali Kota Tanjungpinang Nomor 32 Tahun 2026
+                            </h2>
+                            <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+                                Tentang Kedudukan, Susunan Organisasi, Tugas dan Fungsi, serta Tata Kerja Dinas Tenaga Kerja, Koperasi, Usaha Kecil Menengah, dan Perdagangan.
+                            </p>
+                            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-300">
+                                <div class="flex items-center gap-2 bg-white/5 px-3.5 py-2.5 rounded-xl border border-white/10">
+                                    <svg class="w-4 h-4 text-gold-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                    <span>Ditetapkan: <strong class="text-white">21 Agustus 2026</strong></span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-white/5 px-3.5 py-2.5 rounded-xl border border-white/10">
+                                    <svg class="w-4 h-4 text-gold-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                                    </svg>
+                                    <span>Status: <strong class="text-white">Berlaku</strong> (Mencabut Perwali 35 & 37 Tahun 2023)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex-shrink-0 w-full lg:w-auto">
+                            <a
+                                href="https://jdih.tanjungpinangkota.go.id/data_file/4179/2026pw1032.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="w-full lg:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-gold-500 text-navy-950 font-bold text-sm sm:text-base hover:bg-gold-400 transition-all shadow-lg"
+                            >
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                                Unduh PDF JDIH Resmi
+                            </a>
+                            <p class="text-[11px] text-slate-400 text-center mt-2">Terbuka di tab baru • jdih.tanjungpinangkota.go.id</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. Footer -->
+    <footer class="bg-navy-950 text-slate-400 py-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+            <div>
+                <p class="font-display font-bold text-white text-sm sm:text-base">
+                    Dinas Tenaga Kerja, Koperasi, Usaha Kecil Menengah, dan Perdagangan
+                </p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                    Pemerintah Kota Tanjungpinang, Provinsi Kepulauan Riau
+                </p>
+            </div>
+            <div class="text-xs text-slate-500">
+                Sumber Regulasi: Perwali Tanjungpinang No. 32 Tahun 2026 (Bagian Ketiga, Pasal 7)
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Detail Fungsi -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden transform transition-all border border-slate-200">
+            <div class="bg-navy-900 px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div id="modal-icon" class="w-9 h-9 rounded-lg bg-gold-500/20 text-gold-400 flex items-center justify-center"></div>
+                    <span id="modal-number" class="text-xs font-bold uppercase tracking-wider text-gold-400"></span>
+                </div>
+                <button id="close-modal-btn" aria-label="Tutup detail" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 sm:p-7">
+                <h3 id="modal-title" class="font-display text-xl font-bold text-navy-900"></h3>
+                <p id="modal-desc" class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed"></p>
+                <div class="mt-6 pt-5 border-t border-slate-100 flex justify-end">
+                    <button id="close-modal-footer" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800 transition-colors">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail Lowongan Kerja Cleaning Service -->
+    <div id="loker-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loker-modal-title">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden transform transition-all border border-slate-200 max-h-[90vh] flex flex-col">
+            <div class="bg-navy-900 px-6 py-5 flex items-center justify-between flex-shrink-0">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Petunjuk Pengajuan Lamaran</span>
+                    <h3 id="loker-modal-title" class="font-display text-lg sm:text-xl font-bold text-white mt-0.5">Cleaning Service (Petugas Kebersihan)</h3>
+                </div>
+                <button id="close-loker-modal-btn" aria-label="Tutup modal lowongan" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="p-6 sm:p-7 overflow-y-auto space-y-5">
+                <div class="p-4 rounded-xl bg-tealgov-50 border border-tealgov-600/20 text-sm text-tealgov-900 leading-relaxed">
+                    <strong class="block text-tealgov-700 mb-1">Lokasi & Waktu Pengantaran Berkas:</strong>
+                    Antarkan berkas lamaran lengkap Anda secara langsung ke <strong>Sekretariat (Bagian Umum & Kepegawaian)</strong> Kantor Dinas Tenaga Kerja, Koperasi, UMKM, dan Perdagangan Kota Tanjungpinang pada <strong>hari dan jam kerja</strong> (Senin – Jumat).
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-navy-900 text-sm uppercase tracking-wider mb-2">Daftar Berkas Wajib</h4>
+                    <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                        <li>Surat lamaran kerja yang ditujukan kepada Kepala Disnakerkopukmdag Kota Tanjungpinang</li>
+                        <li>CV / Daftar Riwayat Hidup</li>
+                        <li>Fotokopi KTP Kota Tanjungpinang</li>
+                        <li>Fotokopi Ijazah terakhir (min. SMA/SMK sederajat)</li>
+                        <li>Pas foto terbaru</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-navy-900 text-sm uppercase tracking-wider mb-2">Ringkasan Teks untuk WhatsApp</h4>
+                    <p class="text-xs text-slate-500 mb-2">Gunakan tombol di bawah untuk menyalin pengumuman ini dan membagikannya ke grup atau kontak WhatsApp.</p>
+                    <button
+                        type="button"
+                        id="copy-loker-modal-btn"
+                        class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-tealgov-600 text-white text-sm font-bold hover:bg-tealgov-700 transition-colors shadow-sm"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        Salin Teks Info Lowongan (WhatsApp)
+                    </button>
+                    <p id="copy-toast" class="hidden text-center text-xs font-semibold text-tealgov-700 mt-2">
+                        ✓ Teks lowongan berhasil disalin ke clipboard!
+                    </p>
+                </div>
+            </div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end flex-shrink-0">
+                <button id="close-loker-modal-footer" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800 transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Interaktif -->
+    <script>
+        // Data 7 Fungsi Utama Sekretariat (Perwali Tanjungpinang No. 32 Tahun 2026)
+        const fungsiData = [
+            {
+                id: 1,
+                title: "Perencanaan Operasional",
+                short: "Menyusun rencana operasional sekretariat berdasarkan SOP dan SOTK dinas.",
+                detail: "Menyusun rencana operasional di lingkungan sekretariat dengan menjabarkan rencana operasional Dinas berdasarkan standar operasional prosedur (SOP) dan susunan organisasi tata kerja (SOTK) sebagai pedoman pelaksanaan tugas.",
+                keywords: "rencana operasional sop sotk pedoman",
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>`
+            },
+            {
+                id: 2,
+                title: "Pengoordinasian Administrasi & Kesekretariatan",
+                short: "Mengelola, membina, dan mengoordinasikan seluruh kegiatan teknis administrasi.",
+                detail: "Melaksanakan pengoordinasian, penyelenggaraan, pembinaan, serta pengelolaan seluruh kegiatan teknis administrasi dan kesekretariatan secara umum di lingkungan dinas.",
+                keywords: "koordinasi pembinaan teknis administrasi kesekretariatan umum",
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 16.875h3.375m0 0h3.375m-3.375 0V13.5m0 3.375v3.375M6 10.5h2.25a2.25 2.25 0 002.25-2.25V6a2.25 2.25 0 00-2.25-2.25H6A2.25 2.25 0 003.75 6v2.25A2.25 2.25 0 006 10.5zm0 9.75h2.25A2.25 2.25 0 0010.5 18v-2.25a2.25 2.25 0 00-2.25-2.25H6a2.25 2.25 0 00-2.25 2.25V18A2.25 2.25 0 006 20.25zm9.75-9.75H18a2.25 2.25 0 002.25-2.25V6A2.25 2.25 0 0018 3.75h-2.25A2.25 2.25 0 0013.5 6v2.25a2.25 2.25 0 002.25 2.25z"/></svg>`
+            },
+            {
+                id: 3,
+                title: "Pelayanan Administrasi Umum & Kepegawaian",
+                short: "Mengurus ketatausahaan, kepegawaian, kehumasan, dan sarana prasarana.",
+                detail: "Melaksanakan administrasi kepegawaian (termasuk analisis jabatan, analisis beban kerja, evaluasi jabatan, pengembangan karier, dan disiplin pegawai), ketatausahaan, kerumahtanggaan, kehumasan, serta sarana dan prasarana.",
+                keywords: "kepegawaian anjab abk karier disiplin ketatausahaan humas rumah tangga sarana prasarana",
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>`
+            },
+            {
+                id: 4,
+                title: "Pengelolaan Keuangan",
+                short: "Menyiapkan usulan pejabat pengelola keuangan dan administrasi keuangan dinas.",
+                detail: "Menyiapkan bahan usulan pengangkatan bendahara pengeluaran, Pejabat Pelaksana Teknis Kegiatan (PPTK), dan pejabat/pengelola keuangan lainnya, serta melaksanakan administrasi keuangan dinas.",
+                keywords: "keuangan bendahara pptk anggaran pengeluaran",
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>`
+            },
+            {
+                id: 5,
+                title: "Pengelolaan Program & Aset",
+                short: "Mengoordinasikan program, anggaran, inventarisasi, dan pelaporan aset.",
+                detail: "Mengoordinasikan penyusunan program dan anggaran serta pengelolaan aset dinas (meliputi inventarisasi, penyimpanan, dan pelaporan).",
+                keywords: "program anggaran aset inventarisasi penyimpanan barang",
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>`
+            },
+            {
+                id: 6,
+                title: "Monitoring, Evaluasi, & Pelaporan",
+                short: "Menyusun laporan pelaksanaan tugas sebagai pertanggungjawaban dan evaluasi.",
+                detail: "Melaksanakan monitoring, evaluasi, serta mengoordinasikan penyusunan laporan pelaksanaan tugas di lingkungan sekretariat sebagai bentuk pertanggungjawaban dan dasar perencanaan selanjutnya.",
+                keywords: "monitoring evaluasi monev laporan pertanggungjawaban kinerja",
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>`
+            },
+            {
+                id: 7,
+                title: "Tugas Kedinasan Lain",
+                short: "Melaksanakan tugas tambahan yang diberikan atasan sesuai kewenangan.",
+                detail: "Melaksanakan fungsi lain yang diberikan oleh atasan sesuai dengan kewenangannya untuk mendukung kelancaran tugas dinas secara menyeluruh.",
+                keywords: "tugas lain atasan kewenangan kedinasan",
+                icon: `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>`
+            }
+        ];
+
+        const fungsiGrid = document.getElementById('fungsi-grid');
+        const emptyState = document.getElementById('empty-state');
+        const searchInput = document.getElementById('search-fungsi');
+        const resetSearchBtn = document.getElementById('reset-search');
+
+        // Modal Elements
+        const modal = document.getElementById('detail-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalNumber = document.getElementById('modal-number');
+        const modalIcon = document.getElementById('modal-icon');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const closeModalFooter = document.getElementById('close-modal-footer');
+
+        // Fungsi untuk merender kartu
+        function renderCards(items) {
+            fungsiGrid.innerHTML = '';
+            if (items.length === 0) {
+                fungsiGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            fungsiGrid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            items.forEach(item => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'text-left group bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-navy-900/30 transition-all flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-navy-900/20';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-navy-900/5 text-navy-900 group-hover:bg-navy-900 group-hover:text-gold-400 flex items-center justify-center transition-colors">
+                                ${item.icon}
+                            </div>
+                            <span class="text-xs font-bold text-slate-400 group-hover:text-tealgov-600 transition-colors">0${item.id}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-navy-900 leading-snug group-hover:text-tealgov-700 transition-colors">
+                            ${item.title}
+                        </h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            ${item.short}
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-navy-900 group-hover:text-tealgov-600">
+                        <span>Lihat uraian lengkap</span>
+                        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                `;
+                card.addEventListener('click', () => openModal(item));
+                fungsiGrid.appendChild(card);
+            });
+        }
+
+        // Buka Modal
+        function openModal(item) {
+            modalNumber.textContent = `Fungsi 0${item.id} dari 07`;
+            modalTitle.textContent = item.title;
+            modalDesc.textContent = item.detail;
+            modalIcon.innerHTML = item.icon;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Tutup Modal
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        closeModalFooter.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+            if (e.key === 'Escape' && !lokerModal.classList.contains('hidden')) closeLokerModal();
+        });
+
+        // Modal & Salin Teks Lowongan Kerja Cleaning Service
+        const lokerModal = document.getElementById('loker-modal');
+        const openLokerModalBtn = document.getElementById('open-loker-modal-btn');
+        const closeLokerModalBtn = document.getElementById('close-loker-modal-btn');
+        const closeLokerModalFooter = document.getElementById('close-loker-modal-footer');
+        const copyLokerInlineBtn = document.getElementById('copy-loker-inline-btn');
+        const copyLokerModalBtn = document.getElementById('copy-loker-modal-btn');
+        const copyToast = document.getElementById('copy-toast');
+
+        const lokerTextWA = `*LOWONGAN PEKERJAAN — DISNAKERKOPUKMDAG KOTA TANJUNGPINANG*
+Status: *Dibuka (Rekrutmen Internal & Umum)*
+
+Posisi: *Cleaning Service (Petugas Kebersihan Kantor)*
+Lokasi: Kantor Dinas Tenaga Kerja, Koperasi, UMKM, dan Perdagangan Kota Tanjungpinang
+
+*Ringkasan Tugas:*
+Menjaga kebersihan, kerapian, dan kenyamanan ruang kerja, ruang rapat, lobi, koridor, toilet, serta halaman kantor sesuai jadwal rutin.
+
+*Kualifikasi:*
+• Pria / Wanita, sehat jasmani dan rohani
+• Jujur, disiplin, bertanggung jawab & mampu bekerja dalam tim
+• Berdomisili di Kota Tanjungpinang
+• Pendidikan minimal SMA/SMK sederajat (diutamakan berpengalaman di kebersihan gedung/perkantoran)
+
+*Berkas Lamaran:*
+1. Surat lamaran kerja
+2. CV / Daftar Riwayat Hidup
+3. Fotokopi KTP Tanjungpinang
+4. Fotokopi Ijazah terakhir
+5. Pas foto terbaru
+
+*Cara Melamar:*
+Antarkan berkas lamaran lengkap secara langsung ke *Sekretariat (Bagian Umum & Kepegawaian)* Kantor Disnakerkopukmdag Kota Tanjungpinang pada hari dan jam kerja.`;
+
+        function openLokerModal() {
+            lokerModal.classList.remove('hidden');
+            lokerModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLokerModal() {
+            lokerModal.classList.add('hidden');
+            lokerModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function copyTextToClipboard(text, buttonEl, showToast = false) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const originalHTML = buttonEl.innerHTML;
+                buttonEl.innerHTML = '✓ Teks Berhasil Disalin!';
+                if (showToast && copyToast) {
+                    copyToast.classList.remove('hidden');
+                }
+                setTimeout(() => {
+                    buttonEl.innerHTML = originalHTML;
+                    if (showToast && copyToast) {
+                        copyToast.classList.add('hidden');
+                    }
+                }, 2500);
+            } catch (err) {
+                console.error('Gagal menyalin teks:', err);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        openLokerModalBtn.addEventListener('click', openLokerModal);
+        closeLokerModalBtn.addEventListener('click', closeLokerModal);
+        closeLokerModalFooter.addEventListener('click', closeLokerModal);
+        lokerModal.addEventListener('click', (e) => {
+            if (e.target === lokerModal) closeLokerModal();
+        });
+        copyLokerInlineBtn.addEventListener('click', () => copyTextToClipboard(lokerTextWA, copyLokerInlineBtn, false));
+        copyLokerModalBtn.addEventListener('click', () => copyTextToClipboard(lokerTextWA, copyLokerModalBtn, true));
+
+        // Pencarian / Filter Real-time
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            const filtered = fungsiData.filter(item =>
+                item.title.toLowerCase().includes(query) ||
+                item.short.toLowerCase().includes(query) ||
+                item.detail.toLowerCase().includes(query) ||
+                item.keywords.toLowerCase().includes(query)
+            );
+            renderCards(filtered);
+        });
+
+        resetSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            renderCards(fungsiData);
+        });
+
+        // Menu Mobile Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Inisialisasi awal
+        renderCards(fungsiData);
+    </script>
+</body>
+</html>
